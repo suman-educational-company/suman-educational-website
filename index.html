@@ -1,0 +1,106 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUMAN AI English Tutor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #10264A;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #10264A;
+      text-align: center;
+    }
+
+    #chat {
+      min-height: 250px;
+      padding: 15px;
+      background: #f1f4f8;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    input {
+      width: 70%;
+      padding: 12px;
+      border: 1px solid #aaa;
+      border-radius: 7px;
+    }
+
+    button {
+      padding: 12px;
+      background: #087F68;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>SUMAN AI English Tutor</h1>
+    <p>Learn English with your AI Tutor.</p>
+
+    <div id="chat">
+      <p><b>AI Tutor:</b> Hello! Ask me an English grammar question.</p>
+    </div>
+
+    <input id="question" type="text"
+      placeholder="Ask your question...">
+
+    <button onclick="askQuestion()">Ask</button>
+  </div>
+
+  <script>
+    function askQuestion() {
+      const input = document.getElementById("question");
+      const chat = document.getElementById("chat");
+      const question = input.value.trim().toLowerCase();
+
+      if (!question) return;
+
+      const p = document.createElement("p");
+      p.textContent = "You: " + input.value;
+      chat.appendChild(p);
+
+      let answer = "Please ask me about English grammar.";
+
+      if (question.includes("noun")) {
+        answer = "A noun is the name of a person, place, animal or thing.";
+      } else if (question.includes("pronoun")) {
+        answer = "A pronoun is a word used in place of a noun.";
+      } else if (question.includes("verb")) {
+        answer = "A verb is a word that shows an action or state.";
+      } else if (question.includes("tense")) {
+        answer = "Tense tells us the time of an action. There are three main tenses: Present, Past and Future.";
+      } else if (question.includes("adjective")) {
+        answer = "An adjective describes a noun or pronoun.";
+      } else if (question.includes("adverb")) {
+        answer = "An adverb modifies a verb, adjective or another adverb.";
+      }
+
+      const reply = document.createElement("p");
+      reply.textContent = "AI Tutor: " + answer;
+      chat.appendChild(reply);
+
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
