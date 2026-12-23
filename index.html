@@ -77,7 +77,7 @@
     <p>Learn English with your AI Tutor.</p>
 
     <div id="chat">
-      <p><b>AI Tutor:</b> Hello! Ask me an English grammar question, paste a Hindi sentence, or type "Set 1".</p>
+      <p><b>AI Tutor:</b> Hello! Ask me an English grammar question, paste a Hindi sentence, or type "Set 1" or "2024 set 1".</p>
     </div>
 
     <form id="askForm">
@@ -140,6 +140,270 @@ const passages = {
     ["इसके लिए उन्होंने पूरे देश का भ्रमण किया और सभी प्रकार के व्यक्तियों से बातचीत की।", "For this, he toured the whole country and talked to people of all kinds."],
     ["अंग्रेजों ने उन्हें बहुत कष्ट दिया और कई वर्षों तक उन्हें जेल में रखा।", "The British made him suffer a lot and kept him in prison for many years."]
   ]
+};
+
+// =====================================================
+// CLASS 12 PASSAGES (year aur set ke hisaab se)
+// =====================================================
+const yearPassages = {
+  "2019-1": { title: "2019 — Set I", lines: [
+    ["मुंशी प्रेमचन्द एक महान साहित्यकार हुए हैं।", "Munshi Premchand was a great literary figure."],
+    ["उनका जन्म एक छोटे गाँव के एक साधारण परिवार में हुआ था।", "He was born into an ordinary family in a small village."],
+    ["फिर भी वे पूरे विश्व में प्रसिद्ध हुए।", "Still, he became famous all over the world."],
+    ["हिन्दी तथा उर्दू दोनों भाषाओं पर उनका समान अधिकार था।", "He had an equal command over both Hindi and Urdu."],
+    ["कहानियों तथा उपन्यास लिखने में वे कुशल थे।", "He was skilled at writing stories and novels."],
+    ["उनकी कहानियों में भारतीय समाज का सजीव चित्रण मिलता है।", "His stories give a lively picture of Indian society."],
+    ["उनकी रचनाओं का संसार की अधिकांश भाषाओं में अनुवाद हुआ है।", "His works have been translated into most of the languages of the world."],
+    ["उन्हें उपन्यास सम्राट कहा जाता है।", "He is called the Emperor of Novels."],
+    ["कम पढ़े लिखे लोग भी उनकी पुस्तकें रुचि के साथ पढ़ते हैं।", "Even people with little education read his books with interest."]
+  ]},
+  "2020-1": { title: "2020 — Set I", lines: [
+    ["मेजर उस्मान एक प्रसिद्ध योद्धा थे।", "Major Usman was a famous warrior."],
+    ["जब पाकिस्तान ने हमारे देश पर आक्रमण किया तो वे देश की रक्षा के लिए आगे बढ़े।", "When Pakistan attacked our country, he came forward to defend it."],
+    ["वे बहादुर थे।", "He was brave."],
+    ["उन्होंने अपनी जान की परवाह नहीं की।", "He did not care for his life."],
+    ["एक बार वे एक युद्ध में घायल हो गए।", "Once he was wounded in a battle."],
+    ["कुछ सैनिकों ने उनके लिए पानी लाया।", "Some soldiers brought water for him."],
+    ["लेकिन उन्होंने पानी नहीं पिया क्योंकि वे बहुत प्यासे थे।", "But he did not drink the water because they were very thirsty."],
+    ["उन्होंने पानी दूसरे प्यासे सैनिक को दे दिया।", "He gave the water to another thirsty soldier."],
+    ["वे मर गए।", "He died."],
+    ["हम ऐसे बहादुर और दयालु व्यक्ति को कभी नहीं भूलेंगे।", "We will never forget such a brave and kind person."]
+  ]},
+  "2023-1": { title: "2023 — Set I", lines: [
+    ["यह बहुत महत्वपूर्ण है कि हम मानसिक रूप से स्वस्थ रहें।", "It is very important that we remain mentally healthy."],
+    ["खुशहाल जीवन और सफलता के लिए यह आवश्यक है।", "This is necessary for a happy life and success."],
+    ["आजकल के समय में, नशीली दवाओं की लत, गैजेट्स का अत्यधिक उपयोग और जीवनशैली में बदलाव युवाओं के मानसिक स्वास्थ्य को बिगाड़ रहे हैं।", "Nowadays, drug addiction, excessive use of gadgets and changes in lifestyle are harming the mental health of the youth."],
+    ["इससे बहस, निराशा और आत्महत्या के मामले तेजी से बढ़ रहे हैं।", "Because of this, cases of arguments, depression and suicide are increasing rapidly."]
+  ]},
+  "2023-2": { title: "2023 — Set II", lines: [
+    ["समय मनुष्य का सबसे बड़ा दुश्मन है।", "Time is man's greatest enemy."],
+    ["जो व्यक्ति समय का पालन नहीं करता, वह कभी सफल नहीं होता।", "A person who is not punctual never succeeds."],
+    ["बीता हुआ समय कभी वापस नहीं आता।", "Time once gone never comes back."],
+    ["समय के साथ चलना हमेशा लाभदायक होता है।", "It is always beneficial to keep pace with time."],
+    ["छात्रों के लिए समय का प्रत्येक क्षण बहुत मूल्यवान है।", "Every moment is very precious for students."],
+    ["उन्हें समयबद्ध ढंग से अपनी दिनचर्या बनानी चाहिए।", "They should plan their daily routine in a time-bound manner."],
+    ["समय का पालन करने वाला व्यक्ति जीवन में कभी असफल नहीं होता।", "A punctual person never fails in life."]
+  ]},
+  "2023-3": { title: "2023 — Set III", lines: [
+    ["भारत एक कृषि प्रधान देश है।", "India is an agricultural country."],
+    ["यदि शिक्षित लोग गाँवों में रहें तो हमारी गरीबी दूर हो सकती है।", "If educated people live in villages, our poverty can be removed."],
+    ["गाँवों में सुधार की आवश्यकता है।", "There is a need for improvement in the villages."],
+    ["जब शिक्षित लोग गाँवों में रहेंगे तो सामाजिक जीवन पूरी तरह बदल जाएगा।", "When educated people live in villages, social life will change completely."],
+    ["स्कूल की पढ़ाई पूरी करने के बाद आजकल हर छात्र विश्वविद्यालय में प्रवेश लेना चाहता है।", "Nowadays every student wants to get admission to a university after finishing school."],
+    ["यह धारणा सही नहीं है।", "This notion is not right."],
+    ["छात्रों को इन मामलों पर सही ढंग से सोचना चाहिए।", "Students should think properly about these matters."],
+    ["तभी वे भविष्य का सामना साहस के साथ कर पाएंगे।", "Only then will they be able to face the future with courage."]
+  ]},
+  "2023-4": { title: "2023 — Set IV", lines: [
+    ["भूख और मनुष्य का संबंध जन्म से है।", "Hunger and man have been related since birth."],
+    ["मनुष्य अपनी भूख अपने साथ लाता है।", "Man brings his hunger with him."],
+    ["भूख इसलिए है क्योंकि वे आसानी से संतुष्ट हो सकते हैं और हम सफलता प्राप्त कर सकते हैं।", "Hunger exists because they can be satisfied easily and we can achieve success."]
+  ]},
+  "2023-5": { title: "2023 — Set V", lines: [
+    ["किसी व्यक्ति के जीवित रहने का प्रमाण उसकी भूख है।", "The proof of a person being alive is his hunger."],
+    ["लेकिन जब यह भूख अत्यधिक लालच का रूप ले लेती है तो यह चिंता का कारण बन जाती है।", "But when this hunger takes the form of excessive greed, it becomes a cause for worry."],
+    ["लालच और भुखमरी असमानता के सूचक हैं।", "Greed and starvation are signs of inequality."]
+  ]},
+  "2023-6": { title: "2023 — Set VI", lines: [
+    ["एक चोर घर में घुसा।", "A thief entered a house."],
+    ["उसने आँगन में एक कुत्ता देखा।", "He saw a dog in the courtyard."],
+    ["वह कुत्ता बहुत वफादार था।", "The dog was very faithful."],
+    ["चोर को चुप कराने के लिए उसने कुत्ते की ओर मांस का टुकड़ा फेंका।", "To silence it, the thief threw a piece of meat towards the dog."],
+    ["कुत्ते ने कहा, “तुम चाहते हो कि मैं भौंकना बंद कर दूँ ताकि तुम मेरे मालिक के गहने और कपड़े चुरा सको।", "The dog said, \"You want me to stop barking so that you can steal my master's ornaments and clothes."],
+    ["मैं मूर्ख नहीं हूँ।", "I am not a fool."],
+    ["मैं तुम्हारे फेंके हुए मांस को नहीं खाऊँगा।", "I will not eat the meat you have thrown."],
+    ["तुम अभी यहाँ से निकल जाओ।", "Get out of here at once."],
+    ["क्या तुमने मुझे बेईमान कुत्ता समझ लिया है?”", "Have you taken me for a dishonest dog?\""]
+  ]},
+  "2024-1": { title: "2024 — Set I", lines: [
+    ["प्राचीन काल में एक राजा विक्रमादित्य इस देश पर शासन करता था।", "In ancient times, a king named Vikramaditya ruled this country."],
+    ["वह बहुत न्यायप्रिय राजा था।", "He was a very just king."],
+    ["यहाँ तक कि लोग उसकी प्रशंसा करते थे कि उसने न्याय दिया।", "So much so that people praised him for the justice he gave."],
+    ["एक दिन कुछ लड़के जंगल में एक गाँव के पास खेल रहे थे।", "One day some boys were playing near a village in a forest."],
+    ["उन्होंने नमक का एक ढेर देखा जो पत्थर से ढका हुआ था।", "They saw a mound of salt which was covered with a stone."],
+    ["लड़कों में से एक ने उस पत्थर पर बैठ गया।", "One of the boys sat on that stone."],
+    ["उसने अपने साथियों से कहा, “तुम लड़के मेरे मुकदमों का फैसला करो।", "He said to his companions, \"You boys, bring your cases to me."],
+    ["मैं न्याय करूँगा।”", "I will do justice.\""]
+  ]},
+  "2024-2": { title: "2024 — Set II", lines: [
+    ["मुंशी प्रेमचन्द को कौन नहीं जानता?", "Who does not know Munshi Premchand?"],
+    ["अधिक से अधिक लोग उनकी कहानियाँ और उपन्यास पढ़ते हैं।", "More and more people read his stories and novels."],
+    ["उनकी कहानियाँ और उपन्यास गरीब और मध्यम वर्ग के परिवारों की झलक देते हैं जो गाँवों में रहते हैं।", "His stories and novels give a glimpse of poor and middle-class families living in villages."],
+    ["उन्होंने गाँवों, रीति-रिवाजों, सामाजिक बुराइयों और अंधविश्वासों के बारे में खुलेआम लिखा है।", "He has written openly about villages, customs, social evils and superstitions."],
+    ["उन्होंने साबित कर दिया कि साहित्य समाज का दर्पण है।", "He proved that literature is the mirror of society."]
+  ]},
+  "2024-3": { title: "2024 — Set III", lines: [
+    ["एक दिन अब्दुल रहिम खान एक शहर से दूसरे शहर जा रहे थे।", "One day Abdul Rahim Khan was going from one city to another."],
+    ["रास्ते में वे अपने दोस्तों के साथ सड़क के किनारे खड़े थे।", "On the way, he was standing by the roadside with his friends."],
+    ["एक आदमी गुजरा।", "A man passed by."],
+    ["उसके पास एक शीशी थी।", "He had a small bottle."],
+    ["उसमें बहुत थोड़ा पानी था।", "There was very little water in it."],
+    ["उसने शीशी घुमाई और सीधी कर दी।", "He turned the bottle over and then set it upright."],
+    ["खान खाना समझ गया कि वह एक सम्मानित व्यक्ति है और गरीब हो गया है।", "Khan-e-Khana understood that he was a respectable man who had become poor."],
+    ["उसने उसे अपने घर बुलाया और अपना दोस्त बना लिया।", "He invited him to his house and made him his friend."]
+  ]},
+  "2024-4": { title: "2024 — Set IV", lines: [
+    ["पुराने समय में परिवहन का कोई साधन नहीं था।", "In old times there was no means of transport."],
+    ["लोग पैदल चलते थे।", "People travelled on foot."],
+    ["उसके बाद वे बैलगाड़ी में यात्रा करने लगे।", "After that, they began to travel by bullock cart."],
+    ["कुछ समय बाद वे ऊँट की गाड़ियों में भी यात्रा करने लगे।", "After some time, they also began to travel by camel cart."]
+  ]},
+  "2024-5": { title: "2024 — Set V", lines: [
+    ["यह सुबह का सुखद समय था।", "It was a pleasant morning."],
+    ["ठंडी हवा बह रही थी।", "A cool breeze was blowing."],
+    ["प्रिंस सलीम और बीरबल के साथ अकबर सैर के लिए निकले।", "Akbar went out for a walk with Prince Salim and Birbal."],
+    ["कुछ समय बाद वे एक तालाब के किनारे पहुँचे।", "After some time, they reached the bank of a pond."],
+    ["पानी साफ था।", "The water was clean."],
+    ["इसलिए अकबर ने स्नान करने का फैसला किया।", "So Akbar decided to take a bath."],
+    ["प्रिंस सलीम भी तैयार हो गए।", "Prince Salim also got ready."],
+    ["उन्होंने अपने कपड़े उतारे और उन्हें स्नान के लिए तैयार किया।", "They took off their clothes and got ready for the bath."],
+    ["बीरबल जो उस समय स्नान नहीं करना चाहता था, किनारे पर खड़ा रहा।", "Birbal, who did not want to bathe at that time, kept standing on the bank."],
+    ["अकबर ने तुरंत जवाब दिया, “नहीं साहब, यह दो गधों का बोझ है।”", "Akbar at once replied, \"No sir, this is the load of two donkeys.\""],
+    ["अकबर हँसे।", "Akbar laughed."],
+    ["बीरबल के शब्दों पर प्रिंस सलीम नाराज हो गए।", "Prince Salim became angry at Birbal's words."]
+  ]},
+  "2024-6": { title: "2024 — Set VI", lines: [
+    ["पशु जगत अजीब है।", "The animal world is strange."],
+    ["जबकि कुछ पशु हमारे मित्र हैं, कुछ हमारे दुश्मन भी हैं।", "While some animals are our friends, some are also our enemies."],
+    ["बाघ, शेर, तेंदुआ, भेड़िया और लकड़बग्घा भयानक जीव हैं।", "The tiger, lion, leopard, wolf and hyena are fierce creatures."],
+    ["साही भी एक खतरनाक पशु है।", "The porcupine is also a dangerous animal."],
+    ["लेकिन कुत्ते, बिल्लियाँ, गायें और घोड़े पालतू पशु हैं।", "But dogs, cats, cows and horses are domestic animals."]
+  ]},
+  "2024-7": { title: "2024 — Set VII", lines: [
+    ["दो व्यक्ति एक साथ यात्रा कर रहे थे।", "Two men were travelling together."],
+    ["रास्ते में उन्हें एक सराय में ठहरने का मौका मिला।", "On the way, they got a chance to stay at an inn."],
+    ["उनमें से एक को पैसे की एक थैली मिली।", "One of them found a bag of money."],
+    ["उसने सराय के दरवाजे पर थैली रख दी।", "He put the bag at the door of the inn."],
+    ["दूसरा व्यक्ति बोला, “इस पैसे को बराबर बाँट लो।”", "The other man said, \"Let us divide this money equally.\""],
+    ["पहला व्यक्ति बोला, “मुझे थैली मिली है इसलिए तुम्हें इसमें हिस्सा नहीं मिलना चाहिए।”", "The first man said, \"I have found the bag, so you should not get a share in it.\""],
+    ["इस पर दोनों झगड़ने लगे।", "At this, the two began to quarrel."],
+    ["पुलिस आई और दोनों को थाने ले गई।", "The police came and took both of them to the police station."],
+    ["फिर वह आदमी अपने दोस्त से बोला कि वह उसके साथ थाने आए।", "Then that man asked his friend to come to the police station with him."],
+    ["इस पर उसने कहा, “मुझे इस थैली में हिस्सा नहीं है तो मैं क्यों जाऊँ?”", "At this he said, \"I have no share in this bag, so why should I go?\""],
+    ["यह कहकर वह अपने शहर के लिए निकल गया।", "Saying this, he left for his city."]
+  ]},
+  "2025-1": { title: "2025 — Set I", lines: [
+    ["सम्राट अशोक, चन्द्रगुप्त का पोता था।", "Emperor Ashoka was the grandson of Chandragupta."],
+    ["अपने पिता की मृत्यु के समय वह उज्जैन का सूबेदार था।", "At the time of his father's death, he was the governor of Ujjain."],
+    ["चन्द्रगुप्त के मरने के 24 वर्ष बाद वह सिंहासनारूढ़ हुआ।", "He came to the throne 24 years after the death of Chandragupta."],
+    ["आरम्भ में अशोक को शिकार का बहुत शौक था और उसे युद्ध कला भी पसन्द थी।", "In the beginning, Ashoka was very fond of hunting and also liked the art of war."],
+    ["सिंहासनारोहण के बाद उसने कलिंग पर चढ़ाई की।", "After his coronation, he attacked Kalinga."],
+    ["यद्यपि वह इस युद्ध में विजयी हुआ परन्तु इसने उसके हृदय पर एक गहरा घाव छोड़ा।", "Although he was victorious in this war, it left a deep wound on his heart."],
+    ["इस युद्ध में कई लाख आदमी मरे, कई लाख घायल हुए और बहुत से बीमारी से मरे।", "Several lakh people were killed in this war, several lakh were wounded and many died of disease."],
+    ["यह दशा देखकर अशोक का हृदय परिवर्तित हो गया।", "Seeing this condition, Ashoka's heart was changed."],
+    ["उसे युद्ध से घृणा हो गयी।", "He began to hate war."],
+    ["उसने पुनः कोई युद्ध नहीं किया और अपना सम्पूर्ण जीवन प्रजा हित में लगा दिया।", "He never fought a war again and devoted his whole life to the welfare of his people."]
+  ]},
+  "2025-2": { title: "2025 — Set II", lines: [
+    ["अकबर के दरबार के नौ रत्नों में एक बीरबल भी थे।", "Birbal was also one of the nine gems in Akbar's court."],
+    ["हिन्दुस्तान में कोई ऐसा व्यक्ति नहीं है जो बीरबल के नाम से अनभिज्ञ हो।", "There is no one in Hindustan who does not know the name of Birbal."],
+    ["वह एक निर्धन ब्राह्मण थे।", "He was a poor Brahmin."],
+    ["लेकिन अकबर ने उन्हें जागीर देकर राजा बनाया।", "But Akbar gave him an estate and made him a Raja."],
+    ["अकबर ने उन्हें कई और उपाधियाँ भी दीं।", "Akbar also gave him many other titles."],
+    ["यद्यपि बीरबल अपनी मजाकों के लिए विख्यात हैं, किन्तु उनमें कई और गुण भी थे।", "Although Birbal is famous for his jokes, he had many other qualities too."],
+    ["उनमें दुनिया की चालाकी कूट-कूट कर भरी हुई थी।", "He was full of worldly wisdom."],
+    ["राजनीति में किसी से कम न थे।", "He was second to none in politics."],
+    ["कई युद्धों में उन्होंने वीरता दिखाकर ख्याति प्राप्त की थी।", "He had earned fame by showing bravery in many battles."],
+    ["बीरबल के किस्से यद्यपि बनावटी हैं, फिर भी यह प्रदर्शित करते हैं कि बादशाह और बीरबल परस्पर एक दूसरे का सम्मान करते थे।", "Although the stories of Birbal are made up, they still show that the emperor and Birbal respected each other."]
+  ]},
+  "2025-3": { title: "2025 — Set III", lines: [
+    ["हमें पालतू और मूक पशुओं की तरह किसी के पीछे नहीं चल देना चाहिये।", "We should not follow anyone like tame and dumb animals."],
+    ["जीवन के संघर्षों एवं आने वाले खतरों का साहस एवं निर्भीकता से सामना करना चाहिये।", "We should face the struggles of life and coming dangers with courage and fearlessness."],
+    ["हमारा भविष्य कितना भी उज्ज्वल एवं लुभावना क्यों न हो, उस पर भरोसा नहीं करना चाहिये।", "However bright and attractive our future may be, we should not depend on it."],
+    ["हमें बीती हुई बातों को बार-बार नहीं सोचना चाहिये।", "We should not think again and again about the past."],
+    ["वर्तमान में रहकर, हमें अपने कर्तव्य का पालन करना चाहिये।", "Living in the present, we should do our duty."]
+  ]},
+  "2025-4": { title: "2025 — Set IV", lines: [
+    ["हमारे जीवन में समय का बड़ा महत्व है।", "Time is very important in our life."],
+    ["समय का पालन न करने वाला कभी सफल नहीं होता।", "One who is not punctual never succeeds."],
+    ["बीता समय कभी लौटकर नहीं आता।", "Time once gone never returns."],
+    ["समय के साथ चलना सदैव लाभदायक होता है।", "It is always beneficial to keep pace with time."],
+    ["छात्रों के लिये तो समय का प्रत्येक क्षण बहुत मूल्यवान है।", "Every moment is very precious for students."],
+    ["उन्हें समयबद्ध ढंग से अपनी दिनचर्या बनानी चाहिये।", "They should plan their daily routine in a time-bound manner."],
+    ["समय का पालन करने वाला व्यक्ति जीवन में कभी असफल नहीं होता है।", "A punctual person never fails in life."]
+  ]},
+  "2025-5": { title: "2025 — Set V", lines: [
+    ["चाय का उत्पादन सर्वप्रथम चीन में हुआ था।", "Tea was first produced in China."],
+    ["प्रारम्भ में इसका प्रयोग दवा के रूप में किया गया किन्तु बाद में यह सर्वाधिक प्रिय पेय बन गया।", "In the beginning it was used as a medicine, but later it became the most popular drink."],
+    ["अब यह अधिकांशतः भारत और श्रीलंका में पैदा होती है।", "Now it is grown mostly in India and Sri Lanka."],
+    ["अब तो सम्पूर्ण संसार में चाय पीने की आदत हो गई है।", "Now the habit of drinking tea has spread all over the world."],
+    ["कठिन परिश्रम के बाद एक प्याली चाय ताजगी देती है।", "A cup of tea gives freshness after hard work."]
+  ]},
+  "2025-6": { title: "2025 — Set VI", lines: [
+    ["जीवन में शांति लानी है तो तीन प्रकार के विष से हमें मुक्त होना पड़ेगा।", "If we want to bring peace into our life, we must free ourselves from three kinds of poison."],
+    ["ये तीन विष क्या हैं?", "What are these three poisons?"],
+    ["हमारे जीवन में आनेवाली विषम परिस्थितियाँ विष हैं।", "The adverse circumstances that come in our life are poison."],
+    ["ये जीवन में आएँगी ही।", "They are bound to come in life."],
+    ["मुक्त भाव से इन्हें स्वीकार करना है।", "We have to accept them with a free mind."]
+  ]},
+  "2025-7": { title: "2025 — Set VII", lines: [
+    ["हम लोग एक घने जंगल से होकर गुजर रहे थे।", "We were passing through a dense forest."],
+    ["दोपहर का समय था।", "It was noon."],
+    ["किन्तु हम कठिनाई से अपना मार्ग देख सकते थे।", "But we could see our way only with difficulty."],
+    ["पक्षी ऊँची वृक्ष की डालों पर चुपचाप बैठे थे।", "The birds were sitting silently on the branches of tall trees."],
+    ["सिंह का गर्जन कभी-कभी उस चुप्पी में सुनाई पड़ता था।", "The roar of a lion was sometimes heard in that silence."],
+    ["हम बहुत प्यासे थे।", "We were very thirsty."]
+  ]},
+  "2026-1": { title: "2026-27 — Set I", lines: [
+    ["अगरा यमुना नदी के तट पर स्थित एक पुराना शहर है।", "Agra is an old city situated on the bank of the river Yamuna."],
+    ["प्राचीन साहित्य में इसका उल्लेख मिलता है।", "It is mentioned in ancient literature."],
+    ["यह प्राचीन भवनों का शहर है।", "It is a city of ancient buildings."],
+    ["इसमें मुगल भवनों के कई स्मारक हैं।", "It has many monuments of Mughal architecture."],
+    ["अकबर ने फतेहपुर सीकरी में भवनों का निर्माण करवाया था।", "Akbar had buildings constructed at Fatehpur Sikri."],
+    ["ताज महल का निर्माण शाहजहाँ ने करवाया था।", "The Taj Mahal was built by Shah Jahan."],
+    ["लाल किला भी अकबर द्वारा बनवाया गया था।", "The Red Fort was also built by Akbar."],
+    ["कहा जाता है कि उसी स्थान पर पहले एक और किला था।", "It is said that there was another fort at the same place earlier."],
+    ["ताज महल यहाँ दुनिया के आश्चर्यों में से एक है।", "The Taj Mahal here is one of the wonders of the world."],
+    ["अब यह एक औद्योगिक शहर है।", "Now it is an industrial city."],
+    ["दुनिया के कई देशों के लोग यहाँ आते हैं।", "People from many countries of the world come here."]
+  ]},
+  "2026-2": { title: "2026-27 — Set II", lines: [
+    ["शुरू में सफलता केवल छोटे इंजन बनाने में ही मिलती है।", "In the beginning, success is achieved only in making small engines."],
+    ["बहुत भारी इंजन बनाने में सफलता बाद में मिलती है।", "Success in making very heavy engines comes later."],
+    ["यह ट्रेन की तरह है।", "It is like a train."],
+    ["ट्रेन के संचालन में अत्यधिक भार के कारण शुरू में बहुत शक्ति लगानी पड़ती है।", "Because of the very heavy load, a lot of power has to be applied at first to run a train."],
+    ["लेकिन एक बार पहिए घूमने लगते हैं तो वे स्वयं मजबूत हो जाते हैं।", "But once the wheels start turning, they become strong on their own."],
+    ["इसी तरह सफलता के पहिए भी भारी होते हैं।", "In the same way, the wheels of success are also heavy."],
+    ["शुरू में उन्हें घुमाना कठिन होता है क्योंकि वे ट्रेन की तरह भारी होते हैं, लेकिन एक बार घूमने लगने के बाद उन्हें तेज करने के लिए ज्यादा शक्ति की जरूरत नहीं होती।", "In the beginning it is difficult to turn them because they are heavy like those of a train, but once they start turning, not much power is needed to speed them up."],
+    ["वे हमें थोड़ी शक्ति के साथ सफलता की ऊँचाइयों तक ले जाते हैं।", "They take us to the heights of success with little effort."]
+  ]},
+  "2026-3": { title: "2026-27 — Set III", lines: [
+    ["स्वामी विवेकानन्द देश के महान सपूत थे।", "Swami Vivekananda was a great son of the country."],
+    ["उन्होंने भारत का झण्डा पश्चिमी देशों में ऊँचा फहराया।", "He raised the flag of India high in Western countries."],
+    ["उनका जन्म कलकत्ता में एक कुलीन बंगाली परिवार में हुआ था।", "He was born in a noble Bengali family in Calcutta."],
+    ["बचपन में उनका नाम नरेन्द्र था।", "In childhood his name was Narendra."],
+    ["लेकिन साधु बनने के बाद वे विवेकानन्द कहलाए।", "But after becoming a monk, he was called Vivekananda."],
+    ["उन्होंने अपने गुरु से प्राप्त शिक्षा को मानवता से जोड़कर राष्ट्रवाद का सफल प्रयास किया।", "He made a successful effort for nationalism by linking the teachings received from his guru with humanity."],
+    ["अमेरिका में शिकागो शहर में उन्होंने अपने ज्ञान से पूरी मानवता को आकर्षित किया।", "In the city of Chicago in America, he attracted all humanity with his knowledge."],
+    ["उनका व्यक्तित्व इतना मृदु और आकर्षक था कि हर कोई उनसे प्रभावित हुए बिना नहीं रह सकता था।", "His personality was so gentle and attractive that no one could remain uninfluenced by him."],
+    ["केसरिया वस्त्र और सिर पर पगड़ी पहनकर उन्होंने अपनी अलग पहचान बनाई।", "Wearing saffron clothes and a turban on his head, he created a distinct identity of his own."],
+    ["विदेश से लौटने के बाद उन्होंने अपने देशवासियों से कहा, “अंग्रेजी पढ़ो, लेकिन अंग्रेज मत बनो।", "After returning from abroad, he said to his countrymen, \"Study English, but do not become an Englishman."],
+    ["कृतज्ञ राष्ट्र स्वामीजी को हमेशा याद रखेगा।”", "A grateful nation will always remember Swamiji.\""]
+  ]},
+  "2026-4": { title: "2026-27 — Set III (दूसरा)", lines: [
+    ["गांधीजी को व्यायाम में कोई रुचि नहीं थी।", "Gandhiji had no interest in exercise."],
+    ["छात्र जीवन में जब स्कूल बंद होता तो वे घर चले जाते और अपने पिता की सेवा करते।", "In his student life, when the school closed, he would go home and serve his father."],
+    ["शनिवार को स्कूल केवल सुबह चार बजे तक होता था।", "On Saturdays, the school was held only till four in the morning."],
+    ["उनके पास कोई घड़ी नहीं थी।", "He did not have a watch."],
+    ["स्कूल लौटते समय वे सही समय नहीं जान पाते थे।", "While returning to school, he could not know the correct time."],
+    ["जब अन्य छात्र घर जा चुके होते तो गांधीजी स्कूल पहुँचते।", "By the time Gandhiji reached school, the other students had gone home."],
+    ["अगले दिन जब प्रधानाध्यापक ने रजिस्टर देखा तो उन्होंने गांधीजी को अनुपस्थित पाया।", "The next day, when the headmaster saw the register, he found Gandhiji absent."],
+    ["जब उनसे कारण पूछा गया तो उन्होंने सच बता दिया।", "When he was asked the reason, he told the truth."],
+    ["प्रधानाध्यापक ने उनकी बात पर विश्वास नहीं किया और उन्हें झूठा समझा।", "The headmaster did not believe him and took him to be a liar."]
+  ]},
+  "2026-5": { title: "2026-27 — Set III (तीसरा)", lines: [
+    ["असफलता के कारण निराश नहीं होना चाहिए।", "We should not be disappointed by failure."],
+    ["सफलता और असफलता बहनें हैं।", "Success and failure are sisters."],
+    ["असफलता हमारी आँखें खोलती है और हमें अपनी कमजोरियों के बारे में बताती है।", "Failure opens our eyes and tells us about our weaknesses."],
+    ["भविष्य में हम सफल हो सकते हैं।", "We can succeed in the future."],
+    ["महान वैज्ञानिक असफलताओं के बाद सफल होते हैं।", "Great scientists succeed after failures."],
+    ["महान योद्धा युद्धों में हारते हैं।", "Great warriors lose battles."],
+    ["राजनेता चुनाव हारते हैं।", "Politicians lose elections."],
+    ["फिर भी वे प्रयास करते रहते हैं और एक दिन निश्चित रूप से सफल होते हैं।", "Still they keep trying and one day they certainly succeed."],
+    ["कठिन रास्ता देखकर निराश नहीं होना चाहिए।", "We should not be disappointed on seeing a difficult path."],
+    ["यदि हम दृढ़ निश्चय करें तो कुछ भी असंभव नहीं है।", "If we are firmly determined, nothing is impossible."],
+    ["जीवन फूलों की सेज नहीं है।", "Life is not a bed of roses."]
+  ]}
 };
 
 // =====================================================
@@ -227,19 +491,57 @@ function normalize(text) {
   return text
     .normalize("NFC")
     .replace(/ँ/g, "ं")
-    .replace(/[।॥!?.,;:'"()\-–—]/g, " ")
+    .replace(/\u093C/g, "") // बाज़ार aur बाजार ek jaise
+    .replace(/[।॥!?.,;:'"“”‘’()\-–—]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
 // Saare sentences (passages + single) ek hi list mein
 const sentenceMap = new Map();
+Object.values(yearPassages).forEach(set => set.lines.forEach(([hi, en]) => sentenceMap.set(normalize(hi), en)));
 Object.values(passages).flat().forEach(([hi, en]) => sentenceMap.set(normalize(hi), en));
 Object.entries(translations).forEach(([hi, en]) => sentenceMap.set(normalize(hi), en));
 
 const wordMap = new Map(
   Object.entries(wordMeanings).map(([hi, en]) => [normalize(hi), { hi, en }])
 );
+
+// Passage ko Hindi aur English mein dikhata hai
+function formatPassage(title, lines) {
+  return title + " — HINDI & ENGLISH TRANSLATION\n\n" +
+    "Hindi:\n" + lines.map(pair => pair[0]).join(" ") +
+    "\n\nEnglish:\n" + lines.map(pair => pair[1]).join(" ");
+}
+
+// "2024 set 7", "2019 सेट 1" jaise sawal
+function getYearAnswer(question) {
+  const yearMatch = question.match(/(?:^|\s)(2019|2020|2023|2024|2025|2026)(?:\s*-\s*(?:20)?27)?(?=\s|$)/);
+  if (!yearMatch || /[\u0964]/.test(question)) return null;
+
+  const year = yearMatch[1];
+  const rest = question.replace(yearMatch[0], " ");
+  const setMatch = rest.match(/(?:set|सेट)\s*-?\s*(vii|vi|v|iv|iii|ii|i|[1-7]|[१-७])(?![a-z0-9०-९])/i);
+
+  // Sirf saal pucha ho, ya "set 2024" jaisa kuch
+  if (!setMatch && !/set|सेट|passage|paragraph/i.test(rest) && rest.trim()) return null;
+
+  const keys = Object.keys(yearPassages).filter(k => k.startsWith(year + "-"));
+  const numbers = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, "१": 1, "२": 2, "३": 3, "४": 4, "५": 5, "६": 6, "७": 7 };
+  const raw = setMatch ? setMatch[1].toLowerCase() : "";
+  const num = numbers[raw] || Number(raw);
+
+  // 2026-27 mein Set III teen baar hai
+  const wanted = year === "2026" && num === 3 ? ["2026-3", "2026-4", "2026-5"] : [year + "-" + num];
+  const found = wanted.filter(k => yearPassages[k]);
+
+  if (found.length) {
+    return found.map(k => formatPassage(yearPassages[k].title, yearPassages[k].lines)).join("\n\n");
+  }
+
+  return "Available passages:\n" + keys.map(k => yearPassages[k].title).join("\n") +
+    "\n\nAise likhiye: " + year + " set 1";
+}
 
 // "Set 1", "set iv", "सेट २" jaise sawal pehchanta hai
 function getSetAnswer(question) {
@@ -285,7 +587,7 @@ function getHindiAnswer(question) {
   }
 
   // C) Paragraph: har sentence alag se translate
-  const sentences = text.split(/[।॥!?.]+/).map(s => s.trim()).filter(Boolean);
+  const sentences = text.split(/[।॥!?.]+/).map(s => s.trim()).filter(s => normalize(s));
   const results = sentences.map(s => ({ hi: s, en: sentenceMap.get(normalize(s)) }));
 
   if (results.some(r => r.en)) {
@@ -312,9 +614,160 @@ function getHindiAnswer(question) {
   return "इस वाक्य का अनुवाद अभी database में उपलब्ध नहीं है।";
 }
 
+// =====================================================
+// ABOUT TO MODULE (jab koi kaam hone hi wala ho)
+// =====================================================
+// Shabd yahan jodein. Code inhe aapas mein jodkar naye sentence bana lega.
+const aboutSubjects = {
+  "मैं": "I", "मै": "I", "हम": "we", "तुम": "you", "आप": "you", "वह": "he", "वे": "they", "ये": "they",
+  "राम": "Ram", "मोहन": "Mohan", "रवि": "Ravi", "सीता": "Sita", "गीता": "Geeta",
+  "लड़का": "the boy", "लड़की": "the girl", "बच्चा": "the child", "बच्चे": "the children",
+  "पिताजी": "my father", "माँ": "my mother", "शिक्षक": "the teacher",
+  "ट्रेन": "the train", "बस": "the bus", "मैच": "the match", "परीक्षा": "the exam"
+};
+
+const aboutVerbs = {
+  "जाने": "go", "आने": "come", "पहुंचने": "reach", "सोने": "sleep", "रोने": "cry",
+  "हंसने": "laugh", "गिरने": "fall", "खेलने": "play", "पढ़ने": "study", "लिखने": "write",
+  "खाने": "eat", "पीने": "drink", "गाने": "sing", "करने": "do", "देखने": "watch",
+  "खरीदने": "buy", "बेचने": "sell", "बनाने": "make", "नहाने": "take a bath",
+  "बोलने": "speak", "दौड़ने": "run", "बैठने": "sit down", "उठने": "get up",
+  "छूटने": "leave", "निकलने": "leave", "शुरू होने": "start", "खत्म होने": "end"
+};
+
+const aboutPlaces = {
+  "बाजार": "the market", "स्कूल": "school", "विद्यालय": "school", "घर": "home",
+  "अस्पताल": "the hospital", "मंदिर": "the temple", "बैंक": "the bank",
+  "दफ्तर": "the office", "स्टेशन": "the station", "गांव": "the village",
+  "दिल्ली": "Delhi", "आगरा": "Agra"
+};
+
+const aboutObjects = {
+  "खाना": "food", "पानी": "water", "दूध": "milk", "चाय": "tea", "फल": "fruit",
+  "पत्र": "a letter", "किताब": "a book", "अखबार": "the newspaper", "गाना": "a song",
+  "क्रिकेट": "cricket", "फुटबॉल": "football", "काम": "work", "फिल्म": "a film"
+};
+
+const aboutNotes = {
+  negative: "ABOUT TO — NEGATIVE\n\nSubject + is/am/are/was/were + not + about to + V1\n\nHe is not about to leave.\nवह निकलने वाला नहीं है।",
+  question: "ABOUT TO — QUESTION\n\nIs/Am/Are/Was/Were + subject + about to + V1?\n\nAre you about to go?\nक्या तुम जाने वाले हो?",
+  past: "ABOUT TO — PAST\n\nSubject + was/were + about to + V1\n\nI was about to sleep.\nमैं सोने वाला था।",
+  difference: "ABOUT TO vs GOING TO\n\nAbout to: काम बस होने ही वाला है।\nThe train is about to leave.\n\nGoing to: इरादा या अनुमान, थोड़ा बाद में भी हो सकता है।\nI am going to visit Agra next month.",
+  examples: "ABOUT TO — EXAMPLES\n\n1. I am about to eat food.\n2. She is about to cry.\n3. The match is about to start.\n4. They are about to arrive.\n5. It is about to rain.",
+  rule: "ABOUT TO\n\nUse: जब कोई काम बस होने ही वाला हो।\n\nStructure:\nSubject + is/am/are + about to + V1\n\nHindi पहचान: ने वाला है, ने वाली है, ने वाले हैं\n\nExample: The train is about to leave.\nट्रेन छूटने वाली है।\n\nYou can also ask: about to negative, about to question, about to past, about to examples, about to and going to difference."
+};
+
+// Hindi list ko normalize karke dhoondhne layak banata hai
+function toMap(list) {
+  return new Map(Object.entries(list).map(([hi, en]) => [normalize(hi), en]));
+}
+
+// "बाजार जाने" jaise hisse ko "go to the market" banata hai
+function buildAction(words, subject) {
+  const verbs = toMap(aboutVerbs);
+  let size = 2;
+  let verb = verbs.get(words.slice(-2).join(" "));
+  if (!verb) {
+    size = 1;
+    verb = verbs.get(words.slice(-1).join(" "));
+  }
+  if (!verb) return null;
+
+  const rest = words.slice(0, -size).filter(w => !["अभी", "बस"].includes(w));
+  if (!rest.length) return verb;
+
+  // अपना / अपनी / अपने
+  let owner = "";
+  if (["अपना", "अपनी", "अपने"].includes(rest[0])) {
+    rest.shift();
+    const owners = { "I": "my", "we": "our", "you": "your", "they": "their", "he": "his", "she": "her" };
+    owner = owners[subject] || "their";
+  }
+
+  const word = rest.join(" ");
+  const place = toMap(aboutPlaces).get(word);
+  const object = toMap(aboutObjects).get(word);
+
+  if (place && ["go", "come", "reach"].includes(verb)) {
+    let target = place;
+    if (owner) target = owner + " " + place.replace(/^the /, "");
+    if (verb === "reach" || place === "home") return verb + " " + target;
+    return verb + " to " + target;
+  }
+
+  if (object) {
+    if (verb === "study" && /book|newspaper|letter/.test(object)) verb = "read";
+    const thing = owner ? owner + " " + object.replace(/^(a|the) /, "") : object;
+    return verb + " " + thing;
+  }
+
+  return null;
+}
+
+function getAboutToAnswer(question) {
+  // 1) "about to" ke baare mein sawal
+  if (/\babout[\s-]*to\b/i.test(question)) {
+    if (/differ|going\s*to|अंतर|antar/i.test(question)) return aboutNotes.difference;
+    if (/negative|नकारात्मक|नहीं/i.test(question)) return aboutNotes.negative;
+    if (/interrogative|question|प्रश्न/i.test(question)) return aboutNotes.question;
+    if (/past|भूत|was|were/i.test(question)) return aboutNotes.past;
+    if (/example|sentence|उदाहरण/i.test(question)) return aboutNotes.examples;
+    return aboutNotes.rule;
+  }
+
+  // 2) "ने वाला" wale Hindi sentence ka translation
+  let text = normalize(question);
+  const isQuestion = text.startsWith("क्या ");
+  if (isQuestion) text = text.slice("क्या ".length);
+
+  const match = text.match(/^(.+?) वाल(ा|ी|े) (नहीं )?(हूं|है|हैं|हो|था|थी|थे|थीं)( क्या)?$/);
+  if (!match) return null;
+
+  const [, front, gender, negative, helper] = match;
+  let subject = "";
+  let action = "";
+
+  if (front === "बारिश होने") {
+    subject = "it";
+    action = "rain";
+  } else {
+    const words = front.split(" ");
+    subject = toMap(aboutSubjects).get(words[0]);
+    if (subject) {
+      if (subject === "he" && gender === "ी") subject = "she";
+      action = buildAction(words.slice(1), subject);
+    }
+  }
+
+  // Pattern samajh aaya par koi shabd list mein nahi hai
+  if (!subject || !action) {
+    return "ये 'about to' wala sentence hai:\nSubject + is/am/are + about to + V1\n\n" +
+      "Lekin iska koi shabd abhi database mein nahi hai, isliye poora translation nahi ho saka.";
+  }
+
+  const past = /^(था|थी|थे|थीं)$/.test(helper);
+  const plural = ["we", "you", "they", "the children"].includes(subject);
+  const verb = past ? (plural ? "were" : "was") : (subject === "I" ? "am" : plural ? "are" : "is");
+  const not = negative ? " not" : "";
+
+  const english = (isQuestion || match[5])
+    ? verb + " " + subject + not + " about to " + action + "?"
+    : subject + " " + verb + not + " about to " + action + ".";
+
+  return "HINDI TO ENGLISH TRANSLATION\n\nHindi: " + question +
+    "\n\nEnglish: " + english.charAt(0).toUpperCase() + english.slice(1) +
+    "\n\nRule: Subject + " + verb + " + about to + V1";
+}
+
 function getAnswer(question) {
+  const yearAnswer = getYearAnswer(question);
+  if (yearAnswer) return yearAnswer;
+
   const setAnswer = getSetAnswer(question);
   if (setAnswer) return setAnswer;
+
+  const aboutAnswer = getAboutToAnswer(question);
+  if (aboutAnswer) return aboutAnswer;
 
   const grammarAnswer = getGrammarAnswer(question);
   if (grammarAnswer) return grammarAnswer;
