@@ -1,4 +1,3 @@
-index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,10 @@ index.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUMAN AI English Tutor</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background: #10264A;
@@ -27,29 +30,43 @@ index.html
     }
 
     #chat {
-       min-height: 250px;
+      min-height: 250px;
       max-height: 420px;
       overflow-y: auto;
       padding: 15px;
       background: #f1f4f8;
       border-radius: 10px;
       margin: 20px 0;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .message {
+      white-space: pre-line;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
     }
 
     input {
-      width: 70%;
+      flex: 1;
+      min-width: 0;
       padding: 12px;
       border: 1px solid #aaa;
       border-radius: 7px;
+      font-size: 16px;
     }
 
     button {
-      padding: 12px;
+      padding: 12px 22px;
       background: #087F68;
       color: white;
       border: none;
       border-radius: 7px;
       cursor: pointer;
+      font-size: 16px;
     }
   </style>
 </head>
@@ -60,144 +77,75 @@ index.html
     <p>Learn English with your AI Tutor.</p>
 
     <div id="chat">
-      <p><b>AI Tutor:</b> Hello! Ask me an English grammar question.</p>
+      <p><b>AI Tutor:</b> Hello! Ask me an English grammar question, paste a Hindi sentence, or type "Set 1".</p>
     </div>
 
-    <input id="question" type="text"
-      placeholder="Ask your question...">
-
-    <button onclick="askQuestion()">Ask</button>
+    <form id="askForm">
+      <input id="question" type="text" placeholder="Ask your question..." autocomplete="off">
+      <button type="submit">Ask</button>
+    </form>
   </div>
 
 <script>
-function askQuestion() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
+// =====================================================
+// 1) PASSAGES (Set I - VI)
+// Har line: ["Hindi sentence", "English sentence"]
+// Naya paragraph jodna ho to isi tarah naya set banayein.
+// =====================================================
+const passages = {
+  1: [
+    ["सही शिक्षा का वास्तविक उद्देश्य हमारे बौद्धिक स्तर को उठाना है।", "The real aim of proper education is to raise our intellectual level."],
+    ["बौद्धिक स्तर को उठाने का अर्थ विद्यार्थियों के मस्तिष्क में दुनिया भर के तथ्य और आंकड़े भरना नहीं है, बल्कि उसे इस योग्य बनाना है कि वह दूसरे के दृष्टिकोण को ठीक प्रकार से समझ सके।", "Raising the intellectual level does not mean filling students' minds with facts and figures from all over the world, but enabling them to understand others' viewpoints properly."],
+    ["साथ ही शिक्षा का उद्देश्य मौलिक चिंतन की क्षमता विकसित करना है।", "Along with this, the aim of education is to develop the capacity for original thinking."],
+    ["सच्ची शिक्षा हमें यह सिखाती है कि हम किस प्रकार दूसरे के दृष्टिकोण से सहमत हों और किस प्रकार अपने विचारों को दूसरों के समक्ष प्रस्तुत करें।", "True education teaches us how to agree with others' viewpoints and how to present our own ideas before others."]
+  ],
+  2: [
+    ["भारतवर्ष एक महान देश है।", "Bharatvarsha is a great country."],
+    ["इसका अतीत बहुत ही शानदार रहा है।", "Its past has been very glorious."],
+    ["विदेशी आक्रमणकारियों ने इसे लूटने का प्रयास किया।", "Foreign invaders tried to plunder it."],
+    ["इसकी संस्कृति तथा ज्ञान-विज्ञान को मिटाने का प्रयास किया परन्तु देशवासियों के बलिदान और बहादुरी के कारण वे सफल नहीं हुए।", "They tried to destroy its culture, knowledge and science, but they did not succeed because of the sacrifice and bravery of its people."],
+    ["आज भी देश में किसी चीज की कमी नहीं है।", "Even today there is no shortage of anything in the country."],
+    ["यदि दिन दूनी रात चौगुनी बढ़ती हुई जनसंख्या पर नियंत्रण हो जाय, तो देश फिर समृद्ध हो जाएगा।", "If the rapidly growing population is controlled, the country will become prosperous again."],
+    ["पर्यावरण देश की दूसरी बड़ी समस्या है।", "The environment is the second major problem of the country."]
+  ],
+  3: [
+    ["शिक्षा विद्यार्थियों की रुचि के अनुसार ही होनी चाहिए।", "Education should be according to the interests of students."],
+    ["यदि उनमें वास्तविक प्रतिभा है, तो उसे विकसित करना चाहिए।", "If they have real talent, it should be developed."],
+    ["हाई स्कूल तथा यूनिवर्सिटी स्तर की शिक्षा सबके लिए अनिवार्य होनी चाहिए।", "Education at the high school and university level should be compulsory for all."],
+    ["प्रतिभाशाली छात्र ही विश्वविद्यालय के लिए उपयुक्त हैं।", "Only talented students are suitable for universities."],
+    ["माध्यमिक शिक्षा का स्तर ऐसा होना चाहिए कि विद्यार्थी एक योग्य नागरिक एवं सामान्य कार्य के लिए सक्षम बन सकें।", "The level of secondary education should be such that students can become capable citizens and fit for general work."]
+  ],
+  4: [
+    ["रात अँधेरी थी।", "The night was dark."],
+    ["घड़ी में बारह बज रहे थे तो कुत्ते भौंक रहे थे।", "When the clock was striking twelve, the dogs were barking."],
+    ["रामराज गहरी नींद में सो रहा था।", "Ramraj was fast asleep."],
+    ["शोर-गुल सुनकर अचानक जाग उठा।", "Hearing the noise, I suddenly woke up."],
+    ["रामराज को भी आवाज लगाई।", "I also called out to Ramraj."],
+    ["हम दोनों ने देखा कि कुछ लोग एक ही दिशा में भाग रहे थे।", "Both of us saw that some people were running in the same direction."],
+    ["कुछ देर में ज्ञात हुआ कि एक मकान में आग लग गई थी।", "After some time, we learnt that a house had caught fire."]
+  ],
+  5: [
+    ["हमारा देश 15 अगस्त, 1947 को स्वतंत्र हुआ था।", "Our country became independent on 15 August 1947."],
+    ["अतीत के भारत और आज के भारत में बड़ा अंतर है।", "There is a big difference between the India of the past and the India of today."],
+    ["प्राचीनकाल में हम सम्पन्न थे।", "In ancient times, we were prosperous."],
+    ["देश में घनाधान्य की कमी नहीं थी और लोग सुखी थे।", "There was no shortage of wealth and food grains in the country and people were happy."],
+    ["आज सुख सुविधाएँ अनेक हैं, फिर भी देश में असन्तोष और अव्यवस्था का वातावरण है।", "Today there are many comforts, yet there is an atmosphere of dissatisfaction and disorder in the country."],
+    ["हमारी बढ़ती जनसंख्या और साम्प्रदायिक द्वेष ये दो प्रमुख समस्याएँ हैं जिन्हें हमें सुलझाना है।", "Our growing population and communal hatred are two major problems that we must solve."]
+  ],
+  6: [
+    ["छात्रों, तुमने बाल गंगाधर का नाम अवश्य सुना होगा।", "Students, you must have heard the name of Bal Gangadhar."],
+    ["जब वे बड़े हुए तो उन्हें अपने देश की दशा देखकर बड़ा दुःख हुआ।", "When he grew up, he felt very sad to see the condition of his country."],
+    ["उस समय भारतवर्ष अंग्रेजों की दासता में जकड़ा हुआ था।", "At that time Bharatvarsha was bound in slavery under the British."],
+    ["उन्होंने दृढ़ प्रतिज्ञा की, कि वे देश को स्वतंत्र करायेंगे।", "He took a firm pledge that he would free the country."],
+    ["इसके लिए उन्होंने पूरे देश का भ्रमण किया और सभी प्रकार के व्यक्तियों से बातचीत की।", "For this, he toured the whole country and talked to people of all kinds."],
+    ["अंग्रेजों ने उन्हें बहुत कष्ट दिया और कई वर्षों तक उन्हें जेल में रखा।", "The British made him suffer a lot and kept him in prison for many years."]
+  ]
+};
 
-  const originalQuestion = input.value.trim();
-  const question = originalQuestion.toLowerCase();
-
-  if (!originalQuestion) return;
-
-  const userMessage = document.createElement("p");
-  userMessage.textContent = "You: " + originalQuestion;
-  chat.appendChild(userMessage);
-
-  let answer = "Please ask me an English grammar question. You can ask about Noun, Pronoun, Verb, Tenses and other grammar topics.";
-
-  // Exact topic identification
-  const has = (word) => new RegExp("\\b" + word + "\\b", "i").test(question);
-// HINDI TO ENGLISH TRANSLATION MODULE
-
+// =====================================================
+// 2) SINGLE SENTENCES
+// =====================================================
 const translations = {
-  const passageTranslations = {
-  // Set I
-  "सही शिक्षा का वास्तविक उद्देश्य हमारे बौद्धिक स्तर को उठाना है": "The real aim of proper education is to raise our intellectual level.",
-  "बौद्धिक स्तर को उठाने का अर्थ विद्यार्थियों के मस्तिष्क में दुनिया भर के तथ्य और आंकड़े भरना नहीं है, बल्कि उसे इस योग्य बनाना है कि वह दूसरे के दृष्टिकोण को ठीक प्रकार से समझ सके": "Raising the intellectual level does not mean filling students' minds with facts and figures from all over the world, but enabling them to understand others' viewpoints properly.",
-  "साथ ही शिक्षा का उद्देश्य मौलिक चिंतन की क्षमता विकसित करना है": "Along with this, the aim of education is to develop the capacity for original thinking.",
-  "सच्ची शिक्षा हमें यह सिखाती है कि हम किस प्रकार दूसरे के दृष्टिकोण से सहमत हों और किस प्रकार अपने विचारों को दूसरों के समक्ष प्रस्तुत करें": "True education teaches us how to agree with others' viewpoints and how to present our own ideas before others.",
-
-  // Set II
-  "भारतवर्ष एक महान देश है": "Bharatvarsha is a great country.",
-  "इसका अतीत बहुत ही शानदार रहा है": "Its past has been very glorious.",
-  "विदेशी आक्रमणकारियों ने इसे लूटने का प्रयास किया": "Foreign invaders tried to plunder it.",
-  "इसकी संस्कृति तथा ज्ञान-विज्ञान को मिटाने का प्रयास किया परन्तु देशवासियों के बलिदान और बहादुरी के कारण वे सफल नहीं हुए": "They tried to destroy its culture and knowledge-science, but due to the sacrifice and bravery of the countrymen, they did not succeed.",
-  "आज भी देश में किसी चीज की कमी नहीं है": "Even today there is no shortage of anything in the country.",
-  "यदि दिन दूनी रात चौगुनी बढ़ती हुई जनसंख्या पर नियंत्रण हो जाय, तो देश फिर समृद्ध हो जाएगा": "If the rapidly growing population is controlled, the country will become prosperous again.",
-  "पर्यावरण देश की दूसरी बड़ी समस्या है": "Environment is the second major problem of the country.",
-
-  // Set III
-  "शिक्षा विद्यार्थियों की रुचि के अनुसार ही होनी चाहिए": "Education should be according to the interests of students.",
-  "यदि उनमें वास्तविक प्रतिभा है, तो उसे विकसित करना चाहिए": "If they have real talent, it should be developed.",
-  "हाई स्कूल तथा यूनिवर्सिटी स्तर की शिक्षा सबके लिए अनिवार्य होनी चाहिए": "Education at the high school and university level should be compulsory for all.",
-  "प्रतिभाशाली छात्र ही विश्वविद्यालय के लिए उपयुक्त हैं": "Talented students are suitable for universities.",
-  "माध्यमिक शिक्षा का स्तर ऐसा होना चाहिए कि विद्यार्थी एक योग्य नागरिक एवं सामान्य कार्य के लिए सक्षम बन सकें": "The level of secondary education should be such that students can become capable citizens and fit for general work.",
-
-  // Set IV
-  "रात अँधेरी थी": "The night was dark.",
-  "घड़ी में बारह बज रहे थे तो कुत्ते भौंक रहे थे": "When the clock struck twelve, dogs were barking.",
-  "रामराज गहरी नींद में सो रहा था": "Ramraj was sleeping in deep sleep.",
-  "शोर-गुल सुनकर अचानक जाग उठा": "Hearing the noise, he woke up suddenly.",
-  "रामराज को भी आवाज लगाई": "He also called out to Ramraj.",
-  "हम दोनों ने देखा कि कुछ लोग एक ही दिशा में भाग रहे थे": "Both of us saw that some people were running in the same direction.",
-  "कुछ देर में ज्ञात हुआ कि एक मकान में आग लग गई थी": "After some time, it was learned that a house had caught fire.",
-
-  // Set V
-  "हमारा देश 15 अगस्त, 1947 को स्वतंत्र हुआ था": "Our country became independent on 15 August, 1947.",
-  "अतीत के भारत और आज के भारत में बड़ा अंतर है": "There is a big difference between the India of the past and the India of today.",
-  "प्राचीनकाल में हम सम्पन्न थे": "In ancient times, we were prosperous.",
-  "देश में घनाधान्य की कमी नहीं थी और लोग सुखी थे": "There was no shortage of food grains in the country and people were happy.",
-  "आज सुख सुविधाएँ अनेक हैं, फिर भी देश में असन्तोष और अव्यवस्था का वातावरण है": "Today there are many comforts, yet there is an atmosphere of dissatisfaction and disorder in the country.",
-  "हमारी बढ़ती जनसंख्या और साम्प्रदायिक द्वेष ये दो प्रमुख समस्याएँ हैं जिन्हें हमें सुलझाना है": "Our growing population and communal hatred are two major problems that we must solve.",
-
-  // Set VI
-  "छात्रों, तुमने बाल गंगाधर का नाम अवश्य सुना होगा": "Students, you must have heard the name of Bal Gangadhar.",
-  "जब वे बड़े हुए तो उन्हें अपने देश की दशा देखकर बड़ा दुःख हुआ": "When he grew up, he felt very sad seeing the condition of his country.",
-  "उस समय भारतवर्ष अंग्रेजों की दासता में जकड़ा हुआ था": "At that time Bharatvarsha was bound in the slavery of the British.",
-  "उन्होंने दृढ़ प्रतिज्ञा की, कि वे देश को स्वतंत्र करायेंगे": "He took a firm pledge that he would get the country freed.",
-  "इसके लिए उन्होंने पूरे देश का भ्रमण किया और सभी प्रकार के व्यक्तियों से बातचीत की": "For this, he toured the whole country and talked to people of all kinds.",
-  "अंग्रेजों ने उन्हें बहुत कष्ट दिया और कई वर्षों तक उन्हें जेल में रखा": "The British gave him great suffering and kept him in prison for many years."
-};
-
-const wordMeanings = {
-  const fullPassages = {
-  set1: {
-    title: "Set I",
-    hi: "सही शिक्षा का वास्तविक उद्देश्य हमारे बौद्धिक स्तर को उठाना है। बौद्धिक स्तर को उठाने का अर्थ विद्यार्थियों के मस्तिष्क में दुनिया भर के तथ्य और आंकड़े भरना नहीं है, बल्कि उसे इस योग्य बनाना है कि वह दूसरे के दृष्टिकोण को ठीक प्रकार से समझ सके। साथ ही शिक्षा का उद्देश्य मौलिक चिंतन की क्षमता विकसित करना है। सच्ची शिक्षा हमें यह सिखाती है कि हम किस प्रकार दूसरे के दृष्टिकोण से सहमत हों और किस प्रकार अपने विचारों को दूसरों के समक्ष प्रस्तुत करें।",
-    en: "The real aim of proper education is to raise our intellectual level. Raising the intellectual level does not mean filling students' minds with facts and figures from all over the world, but enabling them to understand others' viewpoints properly. Along with this, the aim of education is to develop the capacity for original thinking. True education teaches us how to agree with others' viewpoints and how to present our own ideas before others."
-  },
-  set2: {
-    title: "Set II",
-    hi: "भारतवर्ष एक महान देश है। इसका अतीत बहुत ही शानदार रहा है। विदेशी आक्रमणकारियों ने इसे लूटने का प्रयास किया। इसकी संस्कृति तथा ज्ञान-विज्ञान को मिटाने का प्रयास किया परन्तु देशवासियों के बलिदान और बहादुरी के कारण वे सफल नहीं हुए। आज भी देश में किसी चीज की कमी नहीं है। यदि दिन दूनी रात चौगुनी बढ़ती हुई जनसंख्या पर नियंत्रण हो जाय, तो देश फिर समृद्ध हो जाएगा। पर्यावरण देश की दूसरी बड़ी समस्या है।",
-    en: "Bharatvarsha is a great country. Its past has been very glorious. Foreign invaders tried to plunder it. They tried to destroy its culture and knowledge-science, but due to the sacrifice and bravery of the countrymen, they did not succeed. Even today there is no shortage of anything in the country. If the rapidly growing population is controlled, the country will become prosperous again. Environment is the second major problem of the country."
-  },
-  set3: {
-    title: "Set III",
-    hi: "शिक्षा विद्यार्थियों की रुचि के अनुसार ही होनी चाहिए। यदि उनमें वास्तविक प्रतिभा है, तो उसे विकसित करना चाहिए। हाई स्कूल तथा यूनिवर्सिटी स्तर की शिक्षा सबके लिए अनिवार्य होनी चाहिए। प्रतिभाशाली छात्र ही विश्वविद्यालय के लिए उपयुक्त हैं। माध्यमिक शिक्षा का स्तर ऐसा होना चाहिए कि विद्यार्थी एक योग्य नागरिक एवं सामान्य कार्य के लिए सक्षम बन सकें।",
-    en: "Education should be according to the interests of students. If they have real talent, it should be developed. Education at the high school and university level should be compulsory for all. Talented students are suitable for universities. The level of secondary education should be such that students can become capable citizens and fit for general work."
-  },
-  set4: {
-    title: "Set IV",
-    hi: "रात अँधेरी थी। घड़ी में बारह बज रहे थे तो कुत्ते भौंक रहे थे। रामराज गहरी नींद में सो रहा था। शोर-गुल सुनकर अचानक जाग उठा। रामराज को भी आवाज लगाई। हम दोनों ने देखा कि कुछ लोग एक ही दिशा में भाग रहे थे। कुछ देर में ज्ञात हुआ कि एक मकान में आग लग गई थी।",
-    en: "The night was dark. When the clock struck twelve, dogs were barking. Ramraj was sleeping in deep sleep. Hearing the noise, he woke up suddenly. He also called out to Ramraj. Both of us saw that some people were running in the same direction. After some time, it was learned that a house had caught fire."
-  },
-  set5: {
-    title: "Set V",
-    hi: "हमारा देश 15 अगस्त, 1947 को स्वतंत्र हुआ था। अतीत के भारत और आज के भारत में बड़ा अंतर है। प्राचीनकाल में हम सम्पन्न थे। देश में घनाधान्य की कमी नहीं थी और लोग सुखी थे। आज सुख सुविधाएँ अनेक हैं, फिर भी देश में असन्तोष और अव्यवस्था का वातावरण है। हमारी बढ़ती जनसंख्या और साम्प्रदायिक द्वेष ये दो प्रमुख समस्याएँ हैं जिन्हें हमें सुलझाना है।",
-    en: "Our country became independent on 15 August, 1947. There is a big difference between the India of the past and the India of today. In ancient times, we were prosperous. There was no shortage of food grains in the country and people were happy. Today there are many comforts, yet there is an atmosphere of dissatisfaction and disorder in the country. Our growing population and communal hatred are two major problems that we must solve."
-  },
-  set6: {
-    title: "Set VI",
-    hi: "छात्रों, तुमने बाल गंगाधर का नाम अवश्य सुना होगा। जब वे बड़े हुए तो उन्हें अपने देश की दशा देखकर बड़ा दुःख हुआ। उस समय भारतवर्ष अंग्रेजों की दासता में जकड़ा हुआ था। उन्होंने दृढ़ प्रतिज्ञा की, कि वे देश को स्वतंत्र करायेंगे। इसके लिए उन्होंने पूरे देश का भ्रमण किया और सभी प्रकार के व्यक्तियों से बातचीत की। अंग्रेजों ने उन्हें बहुत कष्ट दिया और कई वर्षों तक उन्हें जेल में रखा।",
-    en: "Students, you must have heard the name of Bal Gangadhar. When he grew up, he felt very sad seeing the condition of his country. At that time Bharatvarsha was bound in the slavery of the British. He took a firm pledge that he would get the country freed. For this, he toured the whole country and talked to people of all kinds. The British gave him great suffering and kept him in prison for many years."
-  }
-};
-  "शिक्षा": "Education",
-  "उद्देश्य": "Aim / Purpose",
-  "बौद्धिक": "Intellectual",
-  "मौलिक": "Original",
-  "चिंतन": "Thinking",
-  "दृष्टिकोण": "Viewpoint / Perspective",
-  "अतीत": "Past",
-  "आक्रमणकारी": "Invaders",
-  "संस्कृति": "Culture",
-  "बलिदान": "Sacrifice",
-  "बहादुरी": "Bravery",
-  "जनसंख्या": "Population",
-  "समृद्ध": "Prosperous",
-  "पर्यावरण": "Environment",
-  "प्रतिभा": "Talent",
-  "अनिवार्य": "Compulsory",
-  "स्वतंत्र": "Independent / Free",
-  "सम्पन्न": "Prosperous / Wealthy",
-  "असन्तोष": "Dissatisfaction",
-  "अव्यवस्था": "Disorder",
-  "द्वेष": "Hatred",
-  "दासता": "Slavery",
-  "प्रतिज्ञा": "Pledge / Vow",
-  "भ्रमण": "Tour / Travel",
-  "कष्ट": "Suffering / Hardship"
-};
   "मैं स्कूल जाता हूँ": "I go to school.",
   "मैं स्कूल जाती हूँ": "I go to school.",
   "वह स्कूल जाता है": "He goes to school.",
@@ -216,133 +164,206 @@ const wordMeanings = {
   "हम प्रतिदिन विद्यालय जाते हैं": "We go to school every day.",
   "पहले हमारे गाँव में शिक्षा के बहुत कम अवसर थे": "Earlier, there were very few opportunities for education in our village."
 };
-function translateHindi(text) {
-  const cleanText = text.replace(/[।!?.,]/g, "").trim();
 
-  const matchedKey = Object.keys(translations).find(
-    key => key.replace(/[।!?.,]/g, "").trim() === cleanText
+// =====================================================
+// 3) WORD MEANINGS
+// =====================================================
+const wordMeanings = {
+  "शिक्षा": "Education",
+  "उद्देश्य": "Aim / Purpose",
+  "बौद्धिक": "Intellectual",
+  "मौलिक": "Original",
+  "चिंतन": "Thinking",
+  "दृष्टिकोण": "Viewpoint / Perspective",
+  "अतीत": "Past",
+  "आक्रमणकारी": "Invader",
+  "संस्कृति": "Culture",
+  "बलिदान": "Sacrifice",
+  "बहादुरी": "Bravery",
+  "जनसंख्या": "Population",
+  "समृद्ध": "Prosperous",
+  "पर्यावरण": "Environment",
+  "प्रतिभा": "Talent",
+  "अनिवार्य": "Compulsory",
+  "स्वतंत्र": "Independent / Free",
+  "सम्पन्न": "Prosperous / Wealthy",
+  "असन्तोष": "Dissatisfaction",
+  "अव्यवस्था": "Disorder",
+  "द्वेष": "Hatred",
+  "दासता": "Slavery",
+  "प्रतिज्ञा": "Pledge / Vow",
+  "भ्रमण": "Tour / Travel",
+  "कष्ट": "Suffering / Hardship"
+};
+
+// =====================================================
+// 4) GRAMMAR TOPICS
+// Order important hai: "parts of speech" ko "speech" se pehle rakha hai.
+// =====================================================
+const grammarTopics = [
+  [["parts of speech"], "PARTS OF SPEECH\n\nThere are eight parts of speech:\n1. Noun\n2. Pronoun\n3. Verb\n4. Adjective\n5. Adverb\n6. Preposition\n7. Conjunction\n8. Interjection"],
+  [["pronoun", "pronouns"], "PRONOUN\n\nA pronoun is a word used in place of a noun.\n\nExamples: He, She, It, They, We, I, You.\n\nExample sentence: Rahul is a student. He is intelligent.\n\nHere, 'He' is a pronoun used in place of Rahul.\n\nTypes of Pronouns:\n1. Personal Pronouns\n2. Possessive Pronouns\n3. Reflexive Pronouns\n4. Demonstrative Pronouns\n5. Relative Pronouns\n6. Interrogative Pronouns\n7. Indefinite Pronouns"],
+  [["noun", "nouns"], "NOUN\n\nA noun is the name of a person, place, animal or thing.\n\nExamples:\nPerson: Rahul\nPlace: Delhi\nAnimal: Lion\nThing: Book\n\nTypes of Nouns:\n1. Proper Noun\n2. Common Noun\n3. Collective Noun\n4. Material Noun\n5. Abstract Noun"],
+  [["adverb", "adverbs"], "ADVERB\n\nAn adverb modifies a verb, an adjective or another adverb.\n\nExamples: Slowly, Quickly, Very, Carefully.\n\nExample: He runs quickly.\nHere, 'quickly' is an adverb."],
+  [["verb", "verbs"], "VERB\n\nA verb is a word that expresses an action, occurrence or state.\n\nExamples: Go, Eat, Write, Play, Is, Are, Am.\n\nExample: She writes a letter.\nHere, 'writes' is the verb."],
+  [["adjective", "adjectives"], "ADJECTIVE\n\nAn adjective is a word that describes a noun or pronoun.\n\nExamples: Beautiful, Intelligent, Tall, Honest.\n\nExample: She is an intelligent girl.\nHere, 'intelligent' is an adjective."],
+  [["preposition", "prepositions"], "PREPOSITION\n\nA preposition is a word placed before a noun or pronoun to show its relation with another word.\n\nExamples: In, On, At, Under, Behind, Between."],
+  [["conjunction", "conjunctions"], "CONJUNCTION\n\nA conjunction is a word used to join words, phrases or clauses.\n\nExamples: And, But, Or, Because, Although."],
+  [["interjection", "interjections"], "INTERJECTION\n\nAn interjection is a word that expresses sudden feelings or emotions.\n\nExamples: Hurrah!, Alas!, Wow!, Oh!"],
+  [["tense", "tenses"], "TENSE\n\nTense tells us the time of an action.\n\nThree main types:\n1. Present Tense\n2. Past Tense\n3. Future Tense\n\nEach has four forms:\nSimple, Continuous, Perfect and Perfect Continuous."],
+  [["article", "articles"], "ARTICLES\n\nThere are three articles in English:\n1. A\n2. An\n3. The\n\nA and An are indefinite articles.\nThe is a definite article."],
+  [["voice"], "VOICE\n\nThere are two types of voice:\n1. Active Voice\n2. Passive Voice\n\nActive: Ram writes a letter.\nPassive: A letter is written by Ram."],
+  [["narration", "speech"], "NARRATION\n\nThere are two types:\n1. Direct Speech\n2. Indirect Speech\n\nDirect: He said, 'I am happy.'\nIndirect: He said that he was happy."],
+  [["punctuation"], "PUNCTUATION\n\nPunctuation marks help us write sentences correctly.\n\nExamples:\nFull Stop (.)\nComma (,)\nQuestion Mark (?)\nExclamation Mark (!)\nApostrophe (')"],
+  [["class 10", "class 12"], "Welcome! SUMAN AI TEACHER supports Class 10 and Class 12 English learning. Ask me about grammar, narration, voice, tenses, translation and more."]
+];
+
+// =====================================================
+// 5) HELPER FUNCTIONS
+// =====================================================
+
+// Punctuation, extra space aur हूँ/हूं jaise antar ko ignore karta hai
+function normalize(text) {
+  return text
+    .normalize("NFC")
+    .replace(/ँ/g, "ं")
+    .replace(/[।॥!?.,;:'"()\-–—]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Saare sentences (passages + single) ek hi list mein
+const sentenceMap = new Map();
+Object.values(passages).flat().forEach(([hi, en]) => sentenceMap.set(normalize(hi), en));
+Object.entries(translations).forEach(([hi, en]) => sentenceMap.set(normalize(hi), en));
+
+const wordMap = new Map(
+  Object.entries(wordMeanings).map(([hi, en]) => [normalize(hi), { hi, en }])
+);
+
+// "Set 1", "set iv", "सेट २" jaise sawal pehchanta hai
+function getSetAnswer(question) {
+  const match = question.match(/(?:^|\s)(?:set|सेट)\s*-?\s*(iii|ii|iv|vi|v|i|[1-6]|[१-६])(?![a-z0-9०-९])/i);
+  if (!match) return null;
+
+  const numbers = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, "१": 1, "२": 2, "३": 3, "४": 4, "५": 5, "६": 6 };
+  const raw = match[1].toLowerCase();
+  const num = numbers[raw] || Number(raw);
+  const passage = passages[num];
+  const roman = ["I", "II", "III", "IV", "V", "VI"][num - 1];
+
+  return "SET " + roman + " — HINDI & ENGLISH TRANSLATION\n\n" +
+    "Hindi:\n" + passage.map(pair => pair[0]).join(" ") +
+    "\n\nEnglish:\n" + passage.map(pair => pair[1]).join(" ");
+}
+
+function getGrammarAnswer(question) {
+  const found = grammarTopics.find(([keywords]) =>
+    keywords.some(word => new RegExp("\\b" + word + "\\b", "i").test(question))
   );
+  return found ? found[1] : null;
+}
 
-  if (matchedKey) {
-    return "Hindi: " + text + "\nEnglish: " + translations[matchedKey];
+// Ek sentence, poora paragraph ya ek shabd translate karta hai
+function getHindiAnswer(question) {
+  // Sawal ke extra shabd hata do
+  const text = question
+    .replace(/\b(translate|translation|meaning|into english|in english)\b/gi, "")
+    .replace(/(का|की) (मतलब|अर्थ)( क्या (है|होता है))?/g, "")
+    .trim();
+  const query = normalize(text);
+
+  // A) Ek shabd ka meaning
+  if (wordMap.has(query)) {
+    const word = wordMap.get(query);
+    return "WORD MEANING\n\nWord: " + word.hi + "\nMeaning: " + word.en;
+  }
+
+  // B) Poora sentence
+  if (sentenceMap.has(query)) {
+    return "HINDI TO ENGLISH TRANSLATION\n\nHindi: " + text + "\n\nEnglish: " + sentenceMap.get(query);
+  }
+
+  // C) Paragraph: har sentence alag se translate
+  const sentences = text.split(/[।॥!?.]+/).map(s => s.trim()).filter(Boolean);
+  const results = sentences.map(s => ({ hi: s, en: sentenceMap.get(normalize(s)) }));
+
+  if (results.some(r => r.en)) {
+    return "HINDI TO ENGLISH TRANSLATION\n\nHindi: " + text + "\n\nEnglish: " +
+      results.map(r => r.en || "[Not in database: " + r.hi + "]").join(" ");
+  }
+
+  // D) Aadha sentence (kam se kam 3 shabd)
+  if (query.split(" ").length >= 3) {
+    for (const [hi, en] of sentenceMap) {
+      if ((" " + hi + " ").includes(" " + query + " ")) {
+        return "CLOSEST SENTENCE FOUND\n\nEnglish: " + en;
+      }
+    }
+  }
+
+  // E) Sentence nahi mila to jo shabd pata hain unke meaning
+  const known = query.split(" ").filter(w => wordMap.has(w));
+  if (known.length) {
+    return "This sentence is not in our database yet.\n\nWORD MEANINGS\n" +
+      [...new Set(known)].map(w => wordMap.get(w).hi + " = " + wordMap.get(w).en).join("\n");
   }
 
   return "इस वाक्य का अनुवाद अभी database में उपलब्ध नहीं है।";
 }
-const hindiText = originalQuestion
-  .replace(/[।!?.,]/g, "")
-  .trim();
 
-if (/[\u0900-\u097F]/.test(hindiText)) {
-  else if (
-    /\b(set\s*(1|2|3|4|5|6|i|ii|iii|iv|v|vi)|सेट\s*(1|2|3|4|5|6|१|२|३|४|५|६))\b/i.test(question)
-  ) {
-    const romanMap = { i: "1", ii: "2", iii: "3", iv: "4", v: "5", vi: "6" };
-    const devMap = { "१": "1", "२": "2", "३": "3", "४": "4", "५": "5", "६": "6" };
+function getAnswer(question) {
+  const setAnswer = getSetAnswer(question);
+  if (setAnswer) return setAnswer;
 
-    const match = question.match(
-      /\b(?:set|सेट)\s*(1|2|3|4|5|6|i|ii|iii|iv|v|vi|१|२|३|४|५|६)\b/i
-    );
-    const rawNum = match[1].toLowerCase();
-    const num = romanMap[rawNum] || devMap[rawNum] || rawNum;
-    const passage = fullPassages["set" + num];
+  const grammarAnswer = getGrammarAnswer(question);
+  if (grammarAnswer) return grammarAnswer;
 
-    if (passage) {
-      answer =
-        passage.title.toUpperCase() +
-        " — HINDI & ENGLISH TRANSLATION\n\n" +
-        "Hindi:\n" +
-        passage.hi +
-        "\n\nEnglish:\n" +
-        passage.en;
-    }
+  if (/[\u0900-\u097F]/.test(question)) return getHindiAnswer(question);
+
+  if (/\b(translation|translate)\b/i.test(question)) {
+    return "HINDI TO ENGLISH TRANSLATION\n\nPlease type the Hindi sentence you want to translate.";
   }
-  const normalize = (s) => s.replace(/[।!?.,]/g, "").replace(/\s+/g, " ").trim();
-  const cleanQuery = normalize(hindiText);
 
-  const allSentences = { ...translations, ...passageTranslations };
-
-  // 1) Exact / partial sentence match in translations + Set I-VI passages
-  const matchedSentenceKey = Object.keys(allSentences).find((key) => {
-    const cleanKey = normalize(key);
-    return cleanKey === cleanQuery || cleanKey.includes(cleanQuery) || cleanQuery.includes(cleanKey);
-  });
-
-  // 2) Single-word / phrase match
-  const matchedWordKey = Object.keys(wordMeanings).find(
-    (word) => cleanQuery === word || cleanQuery.includes(word)
-  );
-
-  if (matchedSentenceKey) {
-    answer =
-      "HINDI TO ENGLISH TRANSLATION\n\nHindi: " +
-      originalQuestion +
-      "\n\nEnglish: " +
-      allSentences[matchedSentenceKey];
-  } else if (matchedWordKey) {
-    answer =
-      "WORD MEANING\n\nWord: " +
-      matchedWordKey +
-      "\nMeaning: " +
-      wordMeanings[matchedWordKey];
-  } else {
-    answer = "This sentence or word is not yet available in our translation database.";
-  }
+  return "Please ask me an English grammar question. You can ask about Noun, Pronoun, Verb, Tenses and other grammar topics.";
 }
-  else if (has("pronoun") || has("pronouns")) {
-    answer = "PRONOUN\n\nA pronoun is a word used in place of a noun.\n\nExamples: He, She, It, They, We, I, You.\n\nExample sentence: Rahul is a student. He is intelligent.\n\nHere, 'He' is a pronoun used in place of Rahul.\n\nTypes of Pronouns:\n1. Personal Pronouns\n2. Possessive Pronouns\n3. Reflexive Pronouns\n4. Demonstrative Pronouns\n5. Relative Pronouns\n6. Interrogative Pronouns\n7. Indefinite Pronouns";
 
-  } else if (has("noun") || has("nouns")) {
-    answer = "NOUN\n\nA noun is the name of a person, place, animal or thing.\n\nExamples:\nPerson: Rahul\nPlace: Delhi\nAnimal: Lion\nThing: Book\n\nTypes of Nouns:\n1. Proper Noun\n2. Common Noun\n3. Collective Noun\n4. Material Noun\n5. Abstract Noun";
+// =====================================================
+// 6) CHAT
+// =====================================================
+function addMessage(sender, text) {
+  const chat = document.getElementById("chat");
+  const message = document.createElement("p");
+  message.className = "message";
 
-  } else if (has("verb") || has("verbs")) {
-    answer = "VERB\n\nA verb is a word that expresses an action, occurrence or state.\n\nExamples: Go, Eat, Write, Play, Is, Are, Am.\n\nExample: She writes a letter.\nHere, 'writes' is the verb.";
+  const name = document.createElement("b");
+  name.textContent = sender + ": ";
 
-  } else if (has("adjective") || has("adjectives")) {
-    answer = "ADJECTIVE\n\nAn adjective is a word that describes a noun or pronoun.\n\nExamples: Beautiful, Intelligent, Tall, Honest.\n\nExample: She is an intelligent girl.\nHere, 'intelligent' is an adjective.";
+  message.append(name, document.createTextNode(text));
+  chat.appendChild(message);
+  return message;
+}
 
-  } else if (has("adverb") || has("adverbs")) {
-    answer = "ADVERB\n\nAn adverb modifies a verb, an adjective or another adverb.\n\nExamples: Slowly, Quickly, Very, Carefully.\n\nExample: He runs quickly.\nHere, 'quickly' is an adverb.";
+function askQuestion() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
 
-  } else if (has("preposition") || has("prepositions")) {
-    answer = "PREPOSITION\n\nA preposition is a word placed before a noun or pronoun to show its relation with another word.\n\nExamples: In, On, At, Under, Behind, Between.";
+  if (!question) return;
 
-  } else if (has("conjunction") || has("conjunctions")) {
-    answer = "CONJUNCTION\n\nA conjunction is a word used to join words, phrases or clauses.\n\nExamples: And, But, Or, Because, Although.";
-
-  } else if (has("interjection") || has("interjections")) {
-    answer = "INTERJECTION\n\nAn interjection is a word that expresses sudden feelings or emotions.\n\nExamples: Hurrah!, Alas!, Wow!, Oh!";
-
-  } else if (has("tense") || has("tenses")) {
-    answer = "TENSE\n\nTense tells us the time of an action.\n\nThree main types:\n1. Present Tense\n2. Past Tense\n3. Future Tense\n\nEach has four forms:\nSimple, Continuous, Perfect and Perfect Continuous.";
-
-  } else if (has("article") || has("articles")) {
-    answer = "ARTICLES\n\nThere are three articles in English:\n1. A\n2. An\n3. The\n\nA and An are indefinite articles.\nThe is a definite article.";
-
-  } else if (has("voice")) {
-    answer = "VOICE\n\nThere are two types of voice:\n1. Active Voice\n2. Passive Voice\n\nActive: Ram writes a letter.\nPassive: A letter is written by Ram.";
-
-  } else if (has("narration") || has("speech")) {
-    answer = "NARRATION\n\nThere are two types:\n1. Direct Speech\n2. Indirect Speech\n\nDirect: He said, 'I am happy.'\nIndirect: He said that he was happy.";
-
-  } else if (has("punctuation")) {
-    answer = "PUNCTUATION\n\nPunctuation marks help us write sentences correctly.\n\nExamples:\nFull Stop (.)\nComma (,)\nQuestion Mark (?)\nExclamation Mark (!)\nApostrophe (')";
-
-  } else if (has("translation") || has("translate")) {
-    answer = "HINDI TO ENGLISH TRANSLATION\n\nPlease provide the Hindi sentence you want to translate.\n\nFull AI translation will be connected through our translation system in the next development step.";
-
-  } else if (has("class 10") || has("class 12")) {
-    answer = "Welcome! SUMAN AI TEACHER supports Class 10 and Class 12 English learning. Ask me about grammar, narration, voice, tenses, translation and more.";
-  }
-
-  const reply = document.createElement("p");
-  reply.style.whiteSpace = "pre-line";
-  reply.textContent = "AI Tutor: " + answer;
-  chat.appendChild(reply);
+  addMessage("You", question);
+  const reply = addMessage("AI Tutor", getAnswer(question));
 
   input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+  // Lambe jawab ko shuru se dikhao
+  chat.scrollTop += reply.getBoundingClientRect().top - chat.getBoundingClientRect().top;
 }
+
+// Ask button aur Enter key dono kaam karenge
+document.getElementById("askForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  askQuestion();
+});
 </script>
 </body>
 </html>
