@@ -85,7 +85,41 @@ function askQuestion() {
 
   // Exact topic identification
   const has = (word) => new RegExp("\\b" + word + "\\b", "i").test(question);
+// HINDI TO ENGLISH TRANSLATION MODULE
 
+const translations = {
+  "मैं स्कूल जाता हूँ": "I go to school.",
+  "मैं स्कूल जाती हूँ": "I go to school.",
+  "वह स्कूल जाता है": "He goes to school.",
+  "वह स्कूल जाती है": "She goes to school.",
+  "मैं अंग्रेजी सीखना चाहता हूँ": "I want to learn English.",
+  "मैं अंग्रेजी सीखना चाहती हूँ": "I want to learn English.",
+  "वह खाना खा रहा है": "He is eating food.",
+  "वह खाना खा रही है": "She is eating food.",
+  "राम एक विद्यार्थी है": "Ram is a student.",
+  "मेरे पिता किसान हैं": "My father is a farmer.",
+  "भारत एक महान देश है": "India is a great country.",
+  "मैंने अपना काम पूरा कर लिया है": "I have completed my work.",
+  "वह कल बाजार गया था": "He went to the market yesterday.",
+  "मुझे अंग्रेजी पढ़ना पसंद है": "I like studying English.",
+  "क्या तुम मेरी मदद कर सकते हो": "Can you help me?",
+  "हम प्रतिदिन विद्यालय जाते हैं": "We go to school every day.",
+  "पहले हमारे गाँव में शिक्षा के बहुत कम अवसर थे": "Earlier, there were very few opportunities for education in our village."
+};
+
+const hindiText = originalQuestion
+  .replace(/[।!?.,]/g, "")
+  .trim();
+
+if (/[\u0900-\u097F]/.test(hindiText)) {
+  const translated = translations[hindiText];
+
+  answer = translated
+    ? "HINDI TO ENGLISH TRANSLATION\n\nHindi: " + originalQuestion +
+      "\n\nEnglish: " + translated
+    : "TRANSLATION MODULE\n\nYour Hindi sentence has been received.\n\nThis sentence is not yet available in our basic translation database. More sentence patterns will be added in future updates.";
+
+}
   if (has("pronoun") || has("pronouns")) {
     answer = "PRONOUN\n\nA pronoun is a word used in place of a noun.\n\nExamples: He, She, It, They, We, I, You.\n\nExample sentence: Rahul is a student. He is intelligent.\n\nHere, 'He' is a pronoun used in place of Rahul.\n\nTypes of Pronouns:\n1. Personal Pronouns\n2. Possessive Pronouns\n3. Reflexive Pronouns\n4. Demonstrative Pronouns\n5. Relative Pronouns\n6. Interrogative Pronouns\n7. Indefinite Pronouns";
 
