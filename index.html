@@ -106,21 +106,36 @@ const translations = {
   "हम प्रतिदिन विद्यालय जाते हैं": "We go to school every day.",
   "पहले हमारे गाँव में शिक्षा के बहुत कम अवसर थे": "Earlier, there were very few opportunities for education in our village."
 };
+function translateHindi(text) {
+  const cleanText = text.replace(/[।!?.,]/g, "").trim();
 
+  const matchedKey = Object.keys(translations).find(
+    key => key.replace(/[।!?.,]/g, "").trim() === cleanText
+  );
+
+  if (matchedKey) {
+    return "Hindi: " + text + "\nEnglish: " + translations[matchedKey];
+  }
+
+  return "इस वाक्य का अनुवाद अभी database में उपलब्ध नहीं है।";
+}
 const hindiText = originalQuestion
   .replace(/[।!?.,]/g, "")
   .trim();
 
 if (/[\u0900-\u097F]/.test(hindiText)) {
-  const translated = translations[hindiText];
+  const matchedKey = Object.keys(translations).find(
+    key => key.replace(/[।!?.,]/g, "").trim() === hindiText
+  );
+
+  const translated = matchedKey ? translations[matchedKey] : null;
 
   answer = translated
     ? "HINDI TO ENGLISH TRANSLATION\n\nHindi: " + originalQuestion +
       "\n\nEnglish: " + translated
-    : "TRANSLATION MODULE\n\nYour Hindi sentence has been received.\n\nThis sentence is not yet available in our basic translation database. More sentence patterns will be added in future updates.";
-
+    : "This sentence is not yet available in our translation database.";
 }
-  if (has("pronoun") || has("pronouns")) {
+  else if (has("pronoun") || has("pronouns")) {
     answer = "PRONOUN\n\nA pronoun is a word used in place of a noun.\n\nExamples: He, She, It, They, We, I, You.\n\nExample sentence: Rahul is a student. He is intelligent.\n\nHere, 'He' is a pronoun used in place of Rahul.\n\nTypes of Pronouns:\n1. Personal Pronouns\n2. Possessive Pronouns\n3. Reflexive Pronouns\n4. Demonstrative Pronouns\n5. Relative Pronouns\n6. Interrogative Pronouns\n7. Indefinite Pronouns";
 
   } else if (has("noun") || has("nouns")) {
